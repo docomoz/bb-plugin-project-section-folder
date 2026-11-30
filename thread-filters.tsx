@@ -15,16 +15,29 @@ import { FilteredThreadRow } from "./filtered-thread-row";
 import type { FolderKind } from "./server";
 import type { ThreadIconStyles } from "./thread-icon-options";
 
-export type ThreadFilter = "all" | "active" | "unread";
+export type ThreadFilter = "all" | "recent" | "active" | "unread";
 const options: readonly { value: ThreadFilter; title: string }[] = [
   { value: "all", title: "All" },
+  { value: "recent", title: "Recent" },
   { value: "active", title: "Active" },
   { value: "unread", title: "Unread" },
 ];
 const emptyState: Record<Exclude<ThreadFilter, "all">, string> = {
   active: "No active threads",
   unread: "No unread threads",
+  recent: "No threads",
 };
+
+function dayLabel(time: number): string {
+  const day = new Date(time).setHours(0, 0, 0, 0);
+  const today = new Date().setHours(0, 0, 0, 0);
+  if (day === today) return "Today";
+  if (day === new Date(today).setDate(new Date(today).getDate() - 1)) return "Yesterday";
+  const sameYear = new Date(time).getFullYear() === new Date().getFullYear();
+  return new Date(time).toLocaleDateString(undefined, {
+    weekday: "short", day: "numeric", month: "short", year: sameYear ? undefined : "numeric",
+  });
+}
 const rowPreferences = z.object({
   showProviderIcons: z.boolean(),
   showRowMetadata: z.boolean(),
@@ -82,12 +95,22 @@ export function ThreadFilters({ filter, onFilterChange, threads, threadIcons, se
         rowStatus: null,
       }).isWorking),
       unread: visible.filter((thread) => thread.isUnread),
+      recent: [...visible].sort((a, b) => b.updatedAt - a.updatedAt),
     };
   }, [threads]);
 
   const groups = useMemo(() => {
     const result = new Map<string | null, PluginSidebarThread[]>();
     if (filter === "all") return result;
+    if (filter === "recent") {
+      for (const thread of matches.recent) {
+        const label = dayLabel(thread.updatedAt);
+        const group = result.get(label);
+        if (group) group.push(thread);
+        else result.set(label, [thread]);
+      }
+      return result;
+    }
     const ordered = [...matches[filter]].sort(
       (a, b) => b.latestAttentionAt - a.latestAttentionAt || b.updatedAt - a.updatedAt,
     );
@@ -117,7 +140,7 @@ export function ThreadFilters({ filter, onFilterChange, threads, threadIcons, se
     <div className="project-section-filters">
       <div className="project-section-filters__controls" role="group" aria-label="Thread filters">
         {options.map(({ value, title }) => {
-          const count = value === "all" ? 0 : matches[value].length;
+          const count = value === "all" || value === "recent" ? 0 : matches[value].length;
           return (
             <button
               key={value}
@@ -145,7 +168,7 @@ export function ThreadFilters({ filter, onFilterChange, threads, threadIcons, se
               <section key={group} data-filter-section={group}>
                 <h3>
                   <button type="button" aria-expanded={!collapsed} onClick={() => toggleGroup(key)}>
-                    {names.get(sectionId ?? "") ?? (kind === "machine" ? "Unknown machine" : "Threads")}
+                    {filter === "recent" ? group : names.get(sectionId ?? "") ?? (kind === "machine" ? "Unknown machine" : "Threads")}
                     <Icon name="ChevronRight" aria-hidden />
                   </button>
                 </h3>

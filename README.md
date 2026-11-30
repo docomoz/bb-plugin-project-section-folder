@@ -27,7 +27,7 @@ You can also pass the same source to `bb plugin install`.
 - Drag a group by its heading onto the folder, or hover over the folder heading to reveal **⋯** and choose the groups you want inside. To take a group out, uncheck it or drop it on **Move above folder**.
 - Use **Folder name** and **Folder icon** in the same menu. Clear the name and save to restore its default. Choose **No icon** to remove the icon.
 - Open **⋯ → Change icon** on a thread to choose from a grid of 72 icons and 9 optional colors besides the default gray. The grid covers strategy, meetings, digests, analytics, maps, AI, health, workouts, expenses, family, and more. The grid has six full rows on desktop and nine on phones. Choose **Provider default** and save to restore the provider icon. BB saves each thread’s icon and color across windows.
-- **Active** shows threads where an agent is working. **Unread** includes unread threads in collapsed groups. **All** returns to the regular sidebar. An underline marks the selected filter. Counts appear when a filter has matching threads.
+- **Recent** lists all threads by last update, grouped by day. **Active** shows threads where an agent is working. **Unread** includes unread threads in collapsed groups. **All** returns to the regular sidebar. An underline marks the selected filter. Counts appear when a filter has matching threads, except Recent.
 - Filtered rows use the same icon sizing, spacing, and thread menu as **All**. Both provider icons and custom icons appear in the filters.
 
 The folder starts empty. It appears in modes with groups you can put inside it. Folder settings are stored on your BB server. The plugin uses BB's thread and sidebar APIs and requires no external service.
