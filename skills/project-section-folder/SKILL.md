@@ -3,7 +3,7 @@ name: project-section-folder
 description: Manage folders, thread filters, icons, and Load more in the BB sidebar.
 ---
 
-The folder groups user sections in Custom mode, BB projects in Projects mode, and machines in Machines mode. Each mode has separate membership and order. New installations start with an empty folder. The stock thread list shows All, Active, Input, and Unread in each mode.
+The folder groups user sections in Custom mode, BB projects in Projects mode, and machines in Machines mode. Each mode has separate membership and order. New installations start with an empty folder. The sidebar shows All, Active, and Unread in each mode.
 
 Drag an item by its heading onto the folder to put it inside. Drop it on Move above folder to move it out. The insertion line shows where a drop next to another heading will place the item. The folder menu also controls membership. The filters include threads in collapsed groups.
 

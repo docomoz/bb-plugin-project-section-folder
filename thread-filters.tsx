@@ -15,16 +15,14 @@ import { FilteredThreadRow } from "./filtered-thread-row";
 import type { FolderKind } from "./server";
 import type { ThreadIconStyles } from "./thread-icon-options";
 
-export type ThreadFilter = "all" | "active" | "waiting" | "unread";
-const options: readonly { value: ThreadFilter; title: string; hint?: string }[] = [
+export type ThreadFilter = "all" | "active" | "unread";
+const options: readonly { value: ThreadFilter; title: string }[] = [
   { value: "all", title: "All" },
   { value: "active", title: "Active" },
-  { value: "waiting", title: "Input", hint: "Threads that need your input" },
   { value: "unread", title: "Unread" },
 ];
 const emptyState: Record<Exclude<ThreadFilter, "all">, string> = {
   active: "No active threads",
-  waiting: "No threads need input",
   unread: "No unread threads",
 };
 const rowPreferences = z.object({
@@ -83,7 +81,6 @@ export function ThreadFilters({ filter, onFilterChange, threads, threadIcons, se
         hasUnsubmittedDraft: false,
         rowStatus: null,
       }).isWorking),
-      waiting: visible.filter((thread) => thread.hasPendingInteraction),
       unread: visible.filter((thread) => thread.isUnread),
     };
   }, [threads]);
@@ -119,14 +116,13 @@ export function ThreadFilters({ filter, onFilterChange, threads, threadIcons, se
   return (
     <div className="project-section-filters">
       <div className="project-section-filters__controls" role="group" aria-label="Thread filters">
-        {options.map(({ value, title, hint }) => {
+        {options.map(({ value, title }) => {
           const count = value === "all" ? 0 : matches[value].length;
           return (
             <button
               key={value}
               type="button"
               data-thread-filter={value}
-              title={hint}
               aria-pressed={filter === value}
               onClick={() => onFilterChange(value)}
             >
