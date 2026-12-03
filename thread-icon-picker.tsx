@@ -82,14 +82,14 @@ function IconPickerForm({ threadId, initial, onSave }: { threadId: string; initi
         <legend>Color</legend>
         <div className="project-section-icon-picker__swatches">
           {colorIds.map((color) => {
-            const label = color ? threadIconColors[color].label : "Default gray";
-            // Without a colour the sidebar draws the icon in --muted-foreground, so the swatch shows exactly that.
-            const css = color ? threadIconColors[color].css : "var(--muted-foreground)";
+            const option = color ? threadIconColors[color] : undefined;
+            const label = option?.label ?? "Default gray";
+            const iconColor = option?.css ?? "var(--muted-foreground)";
             return (
-              <label key={color ?? "default"} className="project-section-icon-picker__tile" title={label} style={{ color: css }}>
+              <label key={color ?? "default"} className="project-section-icon-picker__tile" title={label} style={{ color: iconColor }}>
                 <input type="radio" name="thread-icon-color" value={color ?? "default"} aria-label={label} checked={draft.color === color}
                   onChange={() => { reset(); setDraft({ ...draft, color }); }} />
-                <span className="project-section-icon-picker__swatch" style={{ backgroundColor: css }} />
+                <span className="project-section-icon-picker__swatch" style={{ backgroundColor: option?.swatch ?? iconColor }} />
               </label>
             );
           })}

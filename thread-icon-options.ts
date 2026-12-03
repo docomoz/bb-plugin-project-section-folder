@@ -118,15 +118,16 @@ export const threadIconPickerOptions: readonly ThreadIcon[] = [
 ];
 
 export const threadIconColors = {
-  red: { label: "Red", css: "light-dark(#b91c1c, #f87171)" },
-  orange: { label: "Orange", css: "light-dark(#c2410c, #fb923c)" },
-  amber: { label: "Gold", css: "light-dark(#a16207, #fbbf24)" },
-  green: { label: "Green", css: "light-dark(#15803d, #4ade80)" },
-  teal: { label: "Teal", css: "light-dark(#0f766e, #2dd4bf)" },
-  cyan: { label: "Cyan", css: "light-dark(#0e7490, #22d3ee)" },
-  blue: { label: "Blue", css: "light-dark(#1d4ed8, #60a5fa)" },
-  violet: { label: "Violet", css: "light-dark(#6d28d9, #a78bfa)" },
-  pink: { label: "Pink", css: "light-dark(#be185d, #f472b6)" },
+  red: { label: "Red", css: "light-dark(#b91c1c, #f87171)", swatch: "#e64c5b" },
+  orange: { label: "Orange", css: "light-dark(#b65310, #fb923c)", swatch: "#ef8138" },
+  // Saved icon styles use "amber" for this color.
+  amber: { label: "Yellow", css: "light-dark(#927400, #f8d842)", swatch: "#edca23" },
+  green: { label: "Green", css: "light-dark(#15803d, #4ade80)", swatch: "#32a960" },
+  teal: { label: "Teal", css: "light-dark(#0f766e, #2dd4bf)", swatch: "#149a88" },
+  cyan: { label: "Cyan", css: "light-dark(#0e7490, #22d3ee)", swatch: "#35adde" },
+  blue: { label: "Blue", css: "light-dark(#1d4ed8, #60a5fa)", swatch: "#5276e9" },
+  violet: { label: "Violet", css: "light-dark(#6d28d9, #a78bfa)", swatch: "#925ae1" },
+  pink: { label: "Pink", css: "light-dark(#a8317c, #f188cd)", swatch: "#d95aa8" },
 } as const;
 
 export type ThreadIconColor = keyof typeof threadIconColors;

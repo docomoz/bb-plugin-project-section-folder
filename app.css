@@ -807,7 +807,7 @@
   border-radius: 50%;
 }
 
-/* The label carries the swatch colour, so the ring matches it. */
+/* Use the icon color so the selection ring stays readable in either theme. */
 .project-section-icon-picker__swatches .project-section-icon-picker__tile:has(input:checked) {
   background: none;
   box-shadow: inset 0 0 0 1.5px currentColor;
@@ -817,6 +817,7 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent);
 }
 
 .project-section-icon-picker__swatches .project-section-icon-picker__tile:has(input:checked) .project-section-icon-picker__swatch {
